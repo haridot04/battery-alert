@@ -1,0 +1,8 @@
+{
+  "polite":   ["Psst. Snack time?\nCable, please.", "I could go for\na little juice.", "Feeling peckish.\nPlug me in?", "Hungry bat.\nHint, hint."],
+  "needy":    ["Running on fumes.\nBring the noodle.", "Charger.\nNow-ish. Please.", "My wings feel\nheavy.", "I see a light...\nit's the low icon."],
+  "dramatic": ["Tell my wings\nI loved them.", "This is fine.\n(It is not.)", "Last words:\nCHARGER.", "Going dark in\n3... 2..."],
+  "shake":    ["Ow.", "Another one\ngone.", "Still waiting...", "That was 1%.\nDid you hear it?"],
+  "full":     ["I'm stuffed.\nUnplug me?", "Any more and\nI'll pop.", "Full bat.\nLet go of the cable.", "Battery's happy.\nFree me."],
+  "bye":      ["Ahh.\nMuch better.", "Nom. Bye!", "Saved.\nSee you at 20."]
+}

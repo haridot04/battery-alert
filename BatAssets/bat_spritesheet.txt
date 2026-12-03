@@ -1,0 +1,15 @@
+frame size 40x24, order left to right:
+0: fly_0
+1: fly_1
+2: fly_2
+3: fly_3
+4: land_0
+5: land_1
+6: land_2
+7: idle_0
+8: idle_1
+9: idle_2
+10: shake_0
+11: shake_1
+12: shake_2
+13: shake_3
