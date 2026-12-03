@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battery Alert for Mac</title>
+<meta name="description" content="When your Mac’s battery gets low, a bat shows up. It waits in the corner of your screen until you plug in.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/fonts/PixelifySans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <img class="pixel" src="assets/bat.png" width="22" height="28" alt="">
+  <span>Battery Alert</span>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>When your battery gets low, <span>a bat shows up.</span></h1>
+    <p>It waits in the corner of your Mac’s screen until you plug in.</p>
+    <a class="button" href="https://github.com/haridot04/battery-alert">Get it on GitHub</a>
+    <div class="install">
+      <span>Or paste in Terminal<span class="phone"> on your Mac</span>:</span>
+      <code id="command">git clone https://github.com/haridot04/battery-alert <span>&amp;&amp; battery-alert/build.sh --install</span></code>
+      <button id="copy" type="button" aria-label="Copy the install command"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path class="sheets" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="tick" d="M2.500 8.500l3.500 3.500 7.500-8"/></svg></button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen" aria-label="Try it">
+    <div class="menubar" aria-hidden="true">
+      <span class="status">
+        <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x=".5" y=".5" width="22" height="12" rx="3.5" stroke="currentColor"/><rect id="cell" x="2" y="2" width="4" height="9" rx="1.5" fill="currentColor"/><path d="M24 4.5c1 .3 1.500 1.100 1.500 2s-.5 1.700-1.500 2z" fill="currentColor"/></svg>
+        <span id="small">20%</span>
+      </span>
+      <span>Thu 9:41 PM</span>
+    </div>
+
+    <div class="control">
+      <div class="level"><b id="big">20</b><i>%</i></div>
+      <div class="gauge" id="gauge"></div>
+      <button class="plug" id="plug" type="button">Plug in</button>
+    </div>
+
+    <div class="overlay">
+      <p class="bubble" id="bubble" role="status">Psst. Snack time?
+Cable, please.</p>
+      <button class="bat" id="bat" type="button" aria-label="Shoo the bat"><span id="sprite"></span></button>
+    </div>
+  </section>
+
+  <section class="moods">
+    <h2>The lower it gets, <span>the more dramatic the bat.</span></h2>
+    <ul>
+      <li class="mood">
+        <p class="bubble">Psst. Snack time?
+Cable, please.</p>
+        <div class="at"><b>20</b><i>%</i></div>
+        <img class="pixel" src="assets/bat.png" width="44" height="56" alt="">
+      </li>
+      <li class="mood">
+        <p class="bubble">Running on fumes.
+Bring the noodle.</p>
+        <div class="at"><b>10</b><i>%</i></div>
+        <img class="pixel" src="assets/bat.png" width="44" height="56" alt="">
+      </li>
+      <li class="mood red">
+        <p class="bubble">Tell my wings
+I loved them.</p>
+        <div class="at"><b>3</b><i>%</i></div>
+        <img class="pixel" src="assets/bat.png" width="44" height="56" alt="">
+      </li>
+    </ul>
+  </section>
+
+  <section class="menu">
+    <div>
+      <h2>It lives in <span>your menu bar.</span></h2>
+      <p>You choose which battery levels call the bat. Click it and it leaves you alone for 10 minutes.</p>
+    </div>
+
+    <div class="popover" role="img" aria-label="The Battery Alert menu: 51% battery, 3 hours 12 minutes left, bat visits at 20%.">
+      <div class="top">
+        <div class="caps row"><span class="led">On battery</span><span>Bat visits at 20%</span></div>
+        <div class="readout"><b>51</b><i>%</i></div>
+        <div class="time">3h 12m left <span>at this pace</span></div>
+        <img class="pixel" src="assets/bat.png" width="44" height="56" alt="">
+        <div class="bar"></div>
+        <div class="caps scale"><span>E</span><em>20</em><span>F</span></div>
+      </div>
+      <div class="rows">
+        <div class="on">App Settings <span>⌘ ,</span></div>
+        <div>Mac Battery Settings <svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 2H10V8M10 2L2.500 9.500" fill="none" stroke="#9A9182" stroke-width="1.5" stroke-linecap="square"/></svg></div>
+        <hr>
+        <div>About</div>
+        <div>Quit <span>⌘ Q</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><span>Made by Hari</span><span>For macOS 13 and later</span></footer>
+<script src="bat.js"></script>
+</body>
+</html>

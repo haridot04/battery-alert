@@ -1,0 +1,124 @@
+@font-face{font-family:"Pixelify Sans";src:url(assets/fonts/PixelifySans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(assets/fonts/SpaceGrotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(assets/fonts/SpaceMono.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Silkscreen;src:url(assets/fonts/Silkscreen-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Silkscreen;src:url(assets/fonts/Silkscreen-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --ink:#0D0C0A; --grey:#5E5E5E; --amber:#FFB020; --cream:#F3EBDD;
+  --panel:#1A1814; --line:#2E2A23; --muted:#9A9182;
+}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:var(--ink);font:400 20px/1.5 "Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2{font-family:"Pixelify Sans","Space Grotesk",sans-serif;font-weight:500;font-variant-ligatures:none}
+h1 span,h2 span{display:block}
+b,i,em{font-style:normal}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pixel{image-rendering:pixelated;display:block}
+
+.nav{display:flex;align-items:center;gap:10px;padding:24px 32px;font-size:18px;line-height:28px;font-weight:600}
+
+.intro{display:flex;flex-direction:column;align-items:center;gap:20px;padding:16px 24px 40px;text-align:center}
+h1{font-size:clamp(52px,6.4vw,64px);line-height:1;letter-spacing:-.01em}
+.intro p,.menu p{color:var(--grey)}
+.button,.plug{display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;text-decoration:none;transition:transform .12s ease-out}
+.button{height:48px;padding:0 24px;border-radius:24px;background:var(--ink);color:#fff}
+.plug{height:44px;min-width:92px;padding:0 20px;border-radius:22px;background:#fff}
+.button:active,.plug:active{transform:scale(.96)}
+
+.install{display:flex;align-items:center;gap:4px 12px;font-size:16px;line-height:24px;color:var(--grey)}
+.install code{font:400 14px/24px "Space Mono",ui-monospace,Menlo,monospace;color:var(--ink);white-space:nowrap}
+.install button{display:grid;place-items:center;width:44px;height:44px;margin:-10px -14px;padding:0;background:none;color:var(--ink)}
+.install .tick,.copied .sheets,.phone{display:none}
+.copied .tick{display:inline}
+
+/* The Mac screen */
+.screen{position:relative;width:min(1120px,100% - 48px);height:clamp(400px,100svh - 470px,560px);margin:0 auto;background:var(--amber);border-radius:20px;overflow:hidden}
+.menubar{display:flex;justify-content:flex-end;align-items:center;gap:20px;height:36px;padding:0 20px;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.status{display:flex;align-items:center;gap:6px}
+.control{position:absolute;left:40px;bottom:40px;width:396px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.level{display:flex;align-items:flex-end;gap:16px;margin-left:-14px}
+.level b{font:700 120px/100px Silkscreen,monospace;letter-spacing:-.1em}
+.level i{font-size:44px;line-height:52px;font-weight:600}
+.gauge,.bar{--gap:4px;--on:4;width:100%;height:20px;
+  --edge:calc((100% + var(--gap)) / 20 * var(--on) - var(--gap) / 2);
+  background:linear-gradient(90deg,var(--fill,var(--ink)) var(--edge),var(--empty,rgb(13 12 10 / .16)) 0);
+  -webkit-mask:linear-gradient(90deg,#000 calc(100% - var(--gap)),#0000 0) 0 0/calc((100% + var(--gap)) / 20) 100%;
+  mask:linear-gradient(90deg,#000 calc(100% - var(--gap)),#0000 0) 0 0/calc((100% + var(--gap)) / 20) 100%}
+
+/* The bat, laid out like the app's own 280 x 230 overlay window */
+.overlay{position:absolute;right:8px;bottom:8px;width:280px;height:230px;pointer-events:none}
+.bubble{position:absolute;left:0;top:0;width:224px;height:136px;padding:22px 42px 54px 30px;background:url(assets/bubble.svg) 0 0/100% 100%;font:500 16px/20px "Pixelify Sans",sans-serif;font-variant-ligatures:none;text-align:center;white-space:pre;display:flex;align-items:center;justify-content:center;transition:opacity .15s ease-out,transform .15s ease-out}
+.bubble.off{opacity:0;transform:translateY(4px)}
+.bat{position:absolute;left:176px;top:170px;width:44px;height:56px;padding:0;background:none;pointer-events:auto;will-change:transform}
+.bat.off{visibility:hidden}
+.bat span{position:absolute;left:-56px;top:-36px;width:160px;height:96px;background:url(assets/bat-sprites.png) -1120px 0/2240px 96px no-repeat;image-rendering:pixelated;pointer-events:none}
+
+/* Moods */
+.moods{width:min(1120px,100% - 48px);margin:0 auto;padding:120px 40px 0}
+.moods h2{margin-bottom:64px}
+.moods ul{display:flex;justify-content:space-between;gap:24px;margin:0 8px 0 -8px;padding:0;list-style:none}
+.mood{position:relative;flex:none;width:224px;height:230px}
+.mood img{position:absolute;left:176px;top:170px}
+.at{position:absolute;left:2px;top:182px;display:flex;align-items:flex-end;gap:6px}
+.at b{font:700 48px/44px Silkscreen,monospace;letter-spacing:-.08em}
+.at i{font-size:22px;line-height:28px;font-weight:600}
+.red .bubble{background-image:url(assets/bubble-red.svg)}
+.red .at{color:#FF4A2B}
+
+/* The menu */
+.menu{display:flex;justify-content:space-between;align-items:center;gap:48px;width:min(1120px,100% - 48px);margin:0 auto;padding:120px 40px}
+.menu>div:first-child{max-width:460px}
+h2{font-size:48px;line-height:1;margin-bottom:20px}
+.popover{flex:none;width:320px;max-width:100%;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--ink);color:var(--cream);font-size:14px;line-height:18px}
+.top{position:relative;padding:18px 18px 22px 20px}
+.caps{font:400 11px/14px Silkscreen,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.row,.scale{display:flex;justify-content:space-between}
+.led::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;vertical-align:2px;background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.readout{display:flex;align-items:baseline;gap:4px;margin-top:8px}
+.readout b{font:700 76px/72px Silkscreen,monospace;letter-spacing:-.04em}
+.readout i{font-size:30px;line-height:30px;font-weight:600;color:var(--amber)}
+.time{font-size:15px;line-height:20px;margin-top:6px}
+.time span{color:var(--muted)}
+.top img{margin:12px 0 0 34px}
+.bar{--gap:3px;--on:10;--fill:var(--amber);--empty:var(--panel);height:14px}
+.scale{position:relative;margin-top:8px;font-size:10px;line-height:12px}
+.scale em{position:absolute;left:47px;color:var(--amber)}
+.rows{padding:6px;background:var(--panel);border-top:1px solid var(--line)}
+.rows div{display:flex;justify-content:space-between;align-items:center;height:36px;padding:0 14px;border-radius:6px;font-weight:500}
+.rows .on{background:#26231D}
+.rows span{font-size:13px;font-weight:400;color:var(--muted)}
+.rows hr{height:1px;border:0;margin:5px 14px;background:var(--line)}
+
+footer{display:flex;justify-content:space-between;gap:16px;padding:24px 32px 32px;font-size:16px;line-height:24px;color:var(--grey)}
+
+@media (max-width:1040px){
+  .install{flex-wrap:wrap;justify-content:center}
+  .install>span{width:100%}
+}
+@media (max-width:840px){
+  body{font-size:18px}
+  .nav{padding:20px 16px}
+  .intro{padding:24px 16px 40px;gap:20px}
+  .intro p{max-width:320px}
+  h1{font-size:clamp(32px,10.2vw,52px);line-height:1.05;max-width:9.2em}
+  .install{flex-direction:column}
+  .install button{display:none}
+  .phone{display:inline}
+  .install code{font-size:clamp(11px,3.4vw,13px);line-height:20px;white-space:normal;overflow-wrap:anywhere}
+  .install code span{display:block}
+  .screen,.moods,.menu{width:calc(100% - 32px)}
+  .moods{padding:80px 0 0}
+  .moods h2{margin-bottom:40px}
+  .moods ul{flex-direction:column;gap:40px;margin:0}
+  .mood:nth-child(2){align-self:flex-end}
+  .screen{height:500px}
+  .control{left:20px;right:20px;top:64px;bottom:auto;width:auto;max-width:396px}
+  .gauge{height:16px}
+  .menu{flex-direction:column;align-items:stretch;gap:40px;padding:80px 0}
+  h2{font-size:36px;line-height:38px;margin-bottom:16px}
+  .popover{align-self:center}
+  footer{padding:16px 16px 24px}
+}
