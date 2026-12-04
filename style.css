@@ -93,6 +93,7 @@ h2{font-size:48px;line-height:1;margin-bottom:20px}
 .rows hr{height:1px;border:0;margin:5px 14px;background:var(--line)}
 
 footer{display:flex;justify-content:space-between;gap:16px;padding:24px 32px 32px;font-size:16px;line-height:24px;color:var(--grey)}
+footer a{margin:-10px;padding:10px;color:var(--ink);text-decoration:underline}
 
 @media (max-width:1040px){
   .install{flex-wrap:wrap;justify-content:center}
