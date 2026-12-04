@@ -59,7 +59,7 @@ swift test                 # alert and bat logic tests
 - `Sources/BatteryAlertCore/AlertEngine.swift`: once per threshold per discharge, reset on plug-in.
 - `Sources/BatteryAlertCore/BubbleBrain.swift`: which thought-bubble line the bat says (pools, tone, shake-line pacing, no repeats). Unit tested.
 - `Resources/copy.json`: the bubble lines. Edit and rebuild; no code changes needed.
-- `BatAssets/bubble_amber.png`, `bubble_red.png`: bubble art (56 x 34 px). The current files are placeholders; drop in the real art under the same names.
+- `BatAssets/bubble_amber.png`, `bubble_red.png`: bubble art (56 x 34 px).
 - `Sources/BatteryAlertCore/BatDirector.swift`: when the bat arrives, shakes and leaves (shoo, return timer, 80% unplug nudge). Unit tested.
 - `Sources/BatteryAlert/BatOverlay.swift`: overlay window (bat + thought bubble), animation phases, flight paths, click-through hit testing.
 - `Sources/BatteryAlert/BatSprites.swift`: loads `BatAssets/frames` (copied into the app by `build.sh`). Frames can be redrawn as long as names and the 40x24 size stay the same.
