@@ -93,6 +93,7 @@ h2{font-size:48px;line-height:1;margin-bottom:20px}
 .rows hr{height:1px;border:0;margin:5px 14px;background:var(--line)}
 
 footer{display:flex;justify-content:space-between;gap:16px;padding:24px 32px 32px;font-size:16px;line-height:24px;color:var(--grey)}
+footer div{display:flex;gap:32px}
 footer a{margin:-10px;padding:10px;color:var(--ink);text-decoration:underline}
 
 @media (max-width:1040px){
@@ -122,4 +123,5 @@ footer a{margin:-10px;padding:10px;color:var(--ink);text-decoration:underline}
   h2{font-size:36px;line-height:38px;margin-bottom:16px}
   .popover{align-self:center}
   footer{padding:16px 16px 24px}
+  footer div{flex-direction:column;align-items:flex-start;gap:16px}
 }
