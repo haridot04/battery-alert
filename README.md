@@ -1,10 +1,48 @@
-# Battery Alert (v2a: the Bat)
+# Battery Alert
 
-Menu bar app. When the battery drops to a level you choose, a pixel bat flies into the bottom
-right corner and stays until you plug in. See [SPEC_v2a.md](SPEC_v2a.md) for behaviour and
-[DESIGN_v2a.md](DESIGN_v2a.md) for the UI (Paper file "BatteryApp"). v1: [batterySpec.md](batterySpec.md).
+When your Mac's battery gets low, a bat shows up. It waits in the corner of your screen until you plug in.
 
-## Build and run
+**[See it in action](https://haridot04.github.io/battery-alert/)**
+
+![A pixel bat flies into the corner of the screen at 20% battery and thinks "Psst. Snack time? Cable, please."](docs/images/hero.gif)
+
+## Install
+
+Paste this in Terminal:
+
+```bash
+git clone https://github.com/haridot04/battery-alert && battery-alert/build.sh --install
+```
+
+Then open **Battery Alert** from the Applications folder in your home folder. You need macOS 13 or later and Apple's developer tools (`xcode-select --install`).
+
+## What the bat does
+
+- **Visits when you're low.** It comes at 20%, 10% and 3%, or at any levels you choose.
+- **Gets more dramatic.** Its lines change as the battery drops, and it shakes with every 1% you lose.
+- **Leaves when you plug in.** Or click it to send it away for 10 minutes.
+- **Tells you when to unplug.** It comes back once you're charged to 80%. You can change the level or turn this off.
+- **Stays out of the way.** Clicks go straight through to your apps, except on the bat itself.
+
+![The bat at 20%, 10% and 3% battery, with a more dramatic line each time](docs/images/moods.png)
+
+## In your menu bar
+
+See your battery level, the time left and when the bat will visit next.
+
+![The menu on battery, on low battery and while charging](docs/images/menu.png)
+
+## Make it yours
+
+Choose when the bat arrives, how long it stays away and how big it is. You can also turn off its chirp, have it fade in instead of flying, or start it when you log in.
+
+![The Alerts settings, with the bat sitting on top of the window](docs/images/settings.png)
+
+## Development
+
+See [SPEC_v2a.md](SPEC_v2a.md) for behaviour and [DESIGN_v2a.md](DESIGN_v2a.md) for the UI (Paper file "BatteryApp"). v1: [batterySpec.md](batterySpec.md).
+
+### Build and run
 
 ```bash
 ./build.sh                 # builds build/Battery Alert.app
@@ -16,7 +54,7 @@ open "build/Battery Alert.app" --args --settings   # opens Settings on launch (a
 swift test                 # alert and bat logic tests
 ```
 
-## Layout
+### Layout
 
 - `Sources/BatteryAlertCore/AlertEngine.swift`: once per threshold per discharge, reset on plug-in.
 - `Sources/BatteryAlertCore/BubbleBrain.swift`: which thought-bubble line the bat says (pools, tone, shake-line pacing, no repeats). Unit tested.
