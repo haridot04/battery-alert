@@ -72,3 +72,7 @@ swift test                 # alert and bat logic tests
 - `Sources/BatteryAlert/BatPortrait.swift`: the cropped bat used inside the UI (`idle_0`, `idle_1`, `sleep_0`).
 - `Sources/BatteryAlert/UISnapshots.swift`: the `--render-ui` dev aid.
 - `Sources/BatteryAlert/LoginItem.swift`: launch at login.
+
+## License
+
+[MIT](LICENSE). The fonts in `Resources/Fonts` are under the SIL Open Font License.
